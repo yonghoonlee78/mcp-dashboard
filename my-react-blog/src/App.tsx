@@ -1,26 +1,42 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+// src/App.tsx
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Post } from './types/Post';
+import { initialPosts } from './data'; 
+import PostList from './components/PostList'; 
+import PostDetail from './components/PostDetail'; 
+import AboutPage from './components/AboutPage'; 
+import NotFoundPage from './components/NotFoundPage'; 
+import Layout from './components/Layout'; 
 
-function App() {
+
+const App: React.FC = () => {
+  
+  const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    setPosts(initialPosts);
+  }, []); 
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Layout> 
+        <Routes>
+         
+          <Route path="/" element={<PostList posts={posts} />} />
+
+          
+          <Route path="/post/:id" element={<PostDetail posts={posts} />} />
+
+         
+          <Route path="/about" element={<AboutPage />} />
+
+          
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Layout>
+    </Router>
   );
-}
+};
 
 export default App;
